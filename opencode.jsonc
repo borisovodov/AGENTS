@@ -1,0 +1,33 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "websearch": {
+    "provider": "tinyfish"
+  },
+  "mcp": {
+  },
+  "agents": {
+    "plan": {
+      "mode": "all"
+    },
+    "build": {
+      "mode": "all"
+    },
+    "reviewer": {
+      "description": "Ревьюер изменений (запускается инструментом review)",
+      "mode": "subagent",
+      "hidden": true,
+      "permissions": [
+        {
+          "action": "edit",
+          "resource": "*",
+          "effect": "deny"
+        },
+        {
+          "action": "question",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    }
+  }
+}
